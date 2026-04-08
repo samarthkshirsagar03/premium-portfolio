@@ -1,0 +1,27 @@
+{
+  "overview": "A premium personal portfolio website with bold dark-theme design, smooth animations, and creative asymmetric layouts. Features a single data file for easy content updates — just edit one file to update your name, bio, skills, projects, and experience.",
+  "features": [
+    "Full-screen hero with animated name reveal and scroll indicator",
+    "About section with asymmetric creative layout",
+    "Skills section with animated bars and hover effects by category",
+    "Filterable project cards with hover overlays and GitHub/live links",
+    "Vertical animated experience timeline",
+    "Contact section with social links and minimal form",
+    "Smooth scrolling navbar with active section highlighting",
+    "Single portfolioData.ts config file for all content",
+    "Framer Motion scroll-triggered animations throughout",
+    "Dark theme with gold and electric blue accents"
+  ],
+  "category": "portfolio",
+  "tags": [
+    "portfolio",
+    "personal",
+    "dark-theme",
+    "animations",
+    "framer-motion",
+    "react",
+    "typescript",
+    "tailwind"
+  ],
+  "last_updated": "2026-04-08T14:04:31.186Z"
+}

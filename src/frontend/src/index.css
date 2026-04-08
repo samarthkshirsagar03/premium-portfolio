@@ -1,0 +1,338 @@
+/* ============================================================
+   FONT IMPORTS — from Google Fonts CDN
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ──────────────────────────────────────────────────────────
+     LIGHT MODE TOKENS (fallback — portfolio defaults to dark)
+  ────────────────────────────────────────────────────────── */
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.35 0 0;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.95 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.35 0 0;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.35 0 0;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.35 0 0;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     DARK MODE TOKENS — Premium warm charcoal + gold + electric blue
+     EDIT: Adjust OKLCH values to change the color palette.
+     Format: L (lightness 0–1) C (chroma 0–0.4) H (hue 0–360)
+  ────────────────────────────────────────────────────────── */
+  .dark {
+    /* Backgrounds: warm charcoal family */
+    --background: 0.13 0.012 50; /* Deep warm charcoal */
+    --foreground: 0.93 0.008 60; /* Warm off-white */
+    --card: 0.17 0.016 52; /* Slightly lighter card surface */
+    --card-foreground: 0.93 0.008 60;
+    --popover: 0.2 0.018 50;
+    --popover-foreground: 0.93 0.008 60;
+
+    /* Primary: Gold — hierarchy, active states, accents */
+    --primary: 0.72 0.17 70; /* Rich gold */
+    --primary-foreground: 0.13 0.012 70;
+
+    /* Secondary: subtle muted tones */
+    --secondary: 0.22 0.018 50;
+    --secondary-foreground: 0.82 0.01 60;
+    --muted: 0.2 0.016 50;
+    --muted-foreground: 0.52 0.01 55;
+
+    /* Accent: Electric blue — CTAs, hover, interactive highlights */
+    --accent: 0.77 0.24 195; /* Electric cyan-blue */
+    --accent-foreground: 0.13 0.012 195;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.92 0.01 25;
+
+    --border: 0.26 0.018 50;
+    --input: 0.26 0.018 50;
+    --ring: 0.72 0.17 70;
+
+    --chart-1: 0.77 0.24 195; /* electric blue */
+    --chart-2: 0.72 0.17 70; /* gold */
+    --chart-3: 0.65 0.16 150;
+    --chart-4: 0.58 0.14 25;
+    --chart-5: 0.6 0.18 145;
+
+    --sidebar: 0.17 0.016 52;
+    --sidebar-foreground: 0.93 0.008 60;
+    --sidebar-primary: 0.72 0.17 70;
+    --sidebar-primary-foreground: 0.13 0.012 70;
+    --sidebar-accent: 0.22 0.018 50;
+    --sidebar-accent-foreground: 0.82 0.01 60;
+    --sidebar-border: 0.26 0.018 50;
+    --sidebar-ring: 0.72 0.17 70;
+  }
+
+  /* Base resets */
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar — minimal dark style */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--primary) / 0.6);
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid oklch(var(--accent));
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================
+   CUSTOM UTILITIES
+   ============================================================ */
+@layer utilities {
+  /* ── Typography ─────────────────────────────────────────── */
+
+  /* Hero display text — very large, tight tracking */
+  .hero-text {
+    @apply font-display font-bold tracking-tighter leading-none;
+  }
+
+  /* Section headings — strong hierarchy with display font */
+  .section-heading {
+    @apply font-display font-bold tracking-tight text-foreground;
+  }
+
+  /* Electric-blue accent highlight — used sparingly on key words */
+  .accent-highlight {
+    @apply text-accent font-semibold;
+  }
+
+  /* Gold primary highlight — used for active / selected states */
+  .primary-highlight {
+    @apply text-primary font-semibold;
+  }
+
+  /* Monospace label — tech tags, code snippets */
+  .mono-label {
+    @apply font-mono text-sm tracking-wider uppercase text-muted-foreground;
+  }
+
+  /* ── Transitions ─────────────────────────────────────────── */
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Glow Effects ───────────────────────────────────────── */
+
+  /* Subtle hover glow ring — apply to interactive cards/buttons */
+  .cursor-glow {
+    position: relative;
+    transition: all 0.2s ease-out;
+  }
+
+  .cursor-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at 50% 50%,
+      oklch(var(--accent) / 0.12),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cursor-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Gold glow variant — for primary CTA buttons */
+  .glow-gold {
+    box-shadow: 0 0 20px oklch(var(--primary) / 0.35), 0 0 40px
+      oklch(var(--primary) / 0.15);
+  }
+
+  /* Electric blue glow — for accent/hover highlights */
+  .glow-accent {
+    box-shadow: 0 0 20px oklch(var(--accent) / 0.35), 0 0 60px
+      oklch(var(--accent) / 0.15);
+  }
+
+  /* ── Layout Helpers ─────────────────────────────────────── */
+
+  /* Full-viewport hero section */
+  .hero-section {
+    @apply min-h-screen flex flex-col justify-center;
+  }
+
+  /* Content max-width container */
+  .content-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+
+  /* Asymmetric 3-col grid — 2nd child spans taller */
+  .grid-asymmetric {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    .grid-asymmetric {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .grid-asymmetric > :nth-child(1) {
+      grid-column: span 2;
+    }
+    .grid-asymmetric > :nth-child(4) {
+      grid-column: span 2;
+    }
+  }
+
+  /* ── Section Dividers ───────────────────────────────────── */
+
+  /* Diagonal clip-path divider for section transitions */
+  .divider-diagonal {
+    position: relative;
+    height: 80px;
+    background: oklch(var(--card));
+    clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 70%);
+    margin-bottom: -2px;
+  }
+
+  .divider-diagonal-reverse {
+    position: relative;
+    height: 80px;
+    background: oklch(var(--background));
+    clip-path: polygon(0 30%, 100% 0, 100% 70%, 0 100%);
+    margin-top: -2px;
+  }
+
+  /* ── Gradient Text ─────────────────────────────────────── */
+
+  /* Gold-to-accent gradient on text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)) 0%,
+      oklch(var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Noise Texture ─────────────────────────────────────── */
+
+  /* Subtle grain texture overlay for premium feel */
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── Motion Helpers ─────────────────────────────────────── */
+
+  /* Initial hidden state for animated elements */
+  .motion-hidden {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* Visible state after animation */
+  .motion-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-hidden,
+    .motion-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
